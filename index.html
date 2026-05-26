@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dental Practice Teams: Collaboration Guide</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            purple: '#532A8C',
+                            purple_mute: '#9D8ABB',
+                            green: '#7ABF49',
+                            green_light: '#96BF78',
+                            bg: '#F2F2F2',
+                            purple_light: '#C3ACE8',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F2F2F2;
+        }
+
+        /* Smooth Tab Transitions */
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+
+        /* SVG Interactive Styles */
+        .svg-zone {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+        .svg-zone:hover, .svg-zone.active {
+            transform: scale(1.15);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom scrollbar */
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #F2F2F2; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #9D8ABB; border-radius: 4px; }
+
+        /* Strategy Accordion */
+        .expand-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, opacity 0.3s ease-out;
+            opacity: 0;
+        }
+        .expand-content.open {
+            max-height: 300px;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 min-h-screen flex flex-col">
+
+    <!-- Header & Navigation -->
+    <header class="bg-brand-purple text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex flex-col md:flex-row items-center justify-between">
+            <div class="flex items-center gap-4 mb-4 md:mb-0">
+                <div class="bg-white/20 p-3 rounded-lg text-2xl">
+                    <i class="fa-solid fa-tooth"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold leading-tight">Dental Practice Teams</h1>
+                    <p class="text-brand-purple_light text-sm">Interactive Map & Collaboration Guide</p>
+                </div>
+            </div>
+            
+            <nav class="flex gap-2 bg-black/20 p-1 rounded-xl">
+                <button class="nav-btn active px-4 py-2 rounded-lg font-medium text-sm transition-colors bg-white text-brand-purple" data-target="explore-tab">
+                    <i class="fa-solid fa-map-location-dot mr-1"></i> Floor Plan
+                </button>
+                <button class="nav-btn px-4 py-2 rounded-lg font-medium text-sm transition-colors text-white/80 hover:bg-white/10" data-target="scenarios-tab">
+                    <i class="fa-solid fa-clipboard-question mr-1"></i> Scenarios
+                </button>
+                <button class="nav-btn px-4 py-2 rounded-lg font-medium text-sm transition-colors text-white/80 hover:bg-white/10" data-target="strategies-tab">
+                    <i class="fa-solid fa-users-gear mr-1"></i> Strategies
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl mx-auto w-full px-4 py-8">
+        
+        <!-- TAB 1: EXPLORE FLOOR PLAN & ROLES -->
+        <section id="explore-tab" class="tab-panel active">
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-6 h-full">
+                
+                <!-- Left: SVG Map -->
+                <div class="md:col-span-3 bg-white p-6 rounded-2xl shadow-xl border border-gray-200 flex flex-col">
+                    <h2 class="text-xl font-bold text-brand-purple mb-2">
+                        <i class="fa-solid fa-compass mr-2 text-brand-green"></i> Interactive Clinic Layout
+                    </h2>
+                    <p class="text-sm text-gray-500 mb-6">Select a pin to explore specific team roles and coordination duties.</p>
+                    
+                    <div class="relative w-full aspect-video bg-[#FAF9FC] border-2 border-brand-purple_mute border-dashed rounded-xl overflow-hidden shadow-inner p-2">
+                        <svg viewBox="0 0 800 500" class="w-full h-full font-sans">
+                            <defs>
+                                <pattern id="blueprint-grid" width="30" height="30" patternUnits="userSpaceOnUse">
+                                    <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#C3ACE8" stroke-width="0.5" opacity="0.4"/>
+                                </pattern>
+                            </defs>
+                            <rect width="100%" height="100%" fill="url(#blueprint-grid)" rx="8" />
+
+                            <!-- ARCHITECTURAL WALLS -->
+                            <g stroke="#532A8C" stroke-width="5" stroke-linecap="square" fill="none">
+                                <!-- Outer Perimeter -->
+                                <path d="M 10 10 L 790 10 L 790 490 L 10 490 Z" />
+                                
+                                <!-- Vertical Divider (Reception vs Clinical/Steri) -->
+                                <path d="M 280 10 L 280 490" />
+                                
+                                <!-- Horizontal Divider (Surgery vs Steri) -->
+                                <path d="M 280 260 L 790 260" />
+
+                                <!-- Records Storage Walls (Behind Reception) -->
+                                <path d="M 10 160 L 150 160 L 150 10" />
+                            </g>
+
+                            <!-- DOORS (Dashed arcs & lines) -->
+                            <g stroke="#9D8ABB" stroke-width="2" fill="none">
+                                <!-- Main Entrance -->
+                                <line x1="140" y1="490" x2="140" y2="410" stroke-width="3"/>
+                                <path d="M 220 490 A 80 80 0 0 0 140 410" stroke-dasharray="4,4"/>
+                                
+                                <!-- Reception to Hallway -->
+                                <line x1="280" y1="380" x2="360" y2="380" stroke-width="3"/>
+                                <path d="M 280 460 A 80 80 0 0 1 360 380" stroke-dasharray="4,4"/>
+
+                                <!-- Hallway to Surgery -->
+                                <line x1="380" y1="260" x2="380" y2="180" stroke-width="3"/>
+                                <path d="M 300 260 A 80 80 0 0 0 380 180" stroke-dasharray="4,4"/>
+
+                                <!-- Hallway to Steri -->
+                                <line x1="380" y1="260" x2="380" y2="340" stroke-width="3"/>
+                                <path d="M 300 260 A 80 80 0 0 1 380 340" stroke-dasharray="4,4"/>
+                            </g>
+
+                            <!-- ROOM LABELS -->
+                            <g fill="#532A8C" font-size="16" font-weight="bold" letter-spacing="1" opacity="0.4">
+                                <text x="80" y="135" font-size="12" text-anchor="middle">RECORDS</text>
+                                <text x="80" y="150" font-size="12" text-anchor="middle">STORAGE</text>
+                                <text x="145" y="220" text-anchor="middle">RECEPTION / WAITING</text>
+                                <text x="535" y="40" text-anchor="middle">SURGERY 1 (CLINICAL)</text>
+                                <text x="535" y="290" text-anchor="middle">STERILISATION & COMPLIANCE</text>
+                            </g>
+
+                            <!-- FURNITURE & ZONES -->
+                            <g stroke="#9D8ABB" fill="none" stroke-width="2" opacity="0.7">
+                                <!-- Records Storage Shelves -->
+                                <rect x="20" y="20" width="40" height="120" fill="#C3ACE8" opacity="0.3"/>
+                                <line x1="20" y1="60" x2="60" y2="60" />
+                                <line x1="20" y1="100" x2="60" y2="100" />
+                                <rect x="80" y="20" width="60" height="30" fill="#C3ACE8" opacity="0.3"/>
+
+                                <!-- Reception Desk -->
+                                <path d="M 50 300 L 220 300 L 220 380" stroke-width="6" stroke="#532A8C"/>
+                                <circle cx="160" cy="340" r="12" /> <!-- Receptionist Chair -->
+                                <rect x="30" y="400" width="30" height="30" rx="4"/> <!-- Waiting Chair 1 -->
+                                <rect x="30" y="440" width="30" height="30" rx="4"/> <!-- Waiting Chair 2 -->
+
+                                <!-- Surgery 1 Layout (Detailed) -->
+                                <!-- Cabinetry & Sink (Left Wall) -->
+                                <rect x="295" y="60" width="45" height="140" rx="4" fill="#9D8ABB" opacity="0.4" stroke="none"/>
+                                <line x1="340" y1="60" x2="340" y2="200" stroke="#9D8ABB" stroke-width="2"/>
+                                <circle cx="317" cy="90" r="10" fill="#F2F2F2" stroke="#9D8ABB" stroke-width="2"/> <!-- Sink -->
+                                <circle cx="317" cy="160" r="6" fill="#F2F2F2" stroke="#532A8C" stroke-width="1"/> <!-- Material cup -->
+
+                                <!-- Dental Chair (Sleek Vector representation) -->
+                                <g transform="translate(500, 110) rotate(-10)" opacity="0.85" stroke="none">
+                                    <!-- Chair Base -->
+                                    <rect x="10" y="15" width="110" height="35" rx="15" fill="#532A8C" />
+                                    <!-- Headrest -->
+                                    <circle cx="125" cy="32" r="12" fill="#C3ACE8" />
+                                    <!-- Armrest -->
+                                    <rect x="30" y="8" width="60" height="8" rx="4" fill="#9D8ABB" />
+                                    <!-- Bracket / Spittoon Unit -->
+                                    <circle cx="65" cy="55" r="14" fill="#E6E3ED" stroke="#9D8ABB" stroke-width="2"/>
+                                    <!-- Assistant light arm -->
+                                    <path d="M 65 15 L 65 -20 L 90 -20" fill="none" stroke="#9D8ABB" stroke-width="3" stroke-linecap="round"/>
+                                    <rect x="90" y="-28" width="20" height="15" rx="3" fill="#7ABF49" opacity="0.9"/>
+                                </g>
+
+                                <!-- Stools -->
+                                <circle cx="600" cy="75" r="14" fill="#9D8ABB" opacity="0.7" stroke="none"/> <!-- Dentist Stool -->
+                                <text x="600" y="79" font-size="9" fill="#fff" text-anchor="middle" font-weight="600" stroke="none" font-family="sans-serif">D</text>
+                                
+                                <circle cx="510" cy="195" r="14" fill="#9D8ABB" opacity="0.7" stroke="none"/> <!-- Assistant Stool -->
+                                <text x="510" y="199" font-size="9" fill="#fff" text-anchor="middle" font-weight="600" stroke="none" font-family="sans-serif">DA</text>
+
+                                <!-- Sterilisation Room Layout (Strict adherence to instructions) -->
+                                <!-- Main Bench along bottom wall -->
+                                <rect x="340" y="420" width="400" height="60" fill="#C3ACE8" opacity="0.2"/>
+                                
+                                <!-- Zone Dividers -->
+                                <rect x="340" y="480" width="200" height="8" fill="#ff7675" stroke="none" opacity="0.8"/> <!-- Dirty Red Line -->
+                                <text x="440" y="475" font-size="10" stroke="none" fill="#ff7675" text-anchor="middle" font-weight="bold">DIRTY ZONE</text>
+                                
+                                <rect x="540" y="480" width="200" height="8" fill="#7ABF49" stroke="none" opacity="0.8"/> <!-- Clean Green Line -->
+                                <text x="640" y="475" font-size="10" stroke="none" fill="#7ABF49" text-anchor="middle" font-weight="bold">CLEAN ZONE</text>
+
+                                <!-- Dirty Zone Sink (Left side) -->
+                                <circle cx="400" cy="450" r="16" stroke="#532A8C" stroke-width="2" fill="#fff"/>
+                                <path d="M 400 420 L 400 440" stroke="#532A8C" stroke-width="3"/> <!-- Tap -->
+
+                                <!-- Autoclave (Right side / Clean Zone) -->
+                                <rect x="610" y="425" width="70" height="50" rx="4" stroke="#532A8C" stroke-width="3" fill="#fff"/>
+                                <circle cx="645" cy="450" r="12" stroke="#9D8ABB"/>
+                                <rect x="690" y="440" width="30" height="30" rx="2" stroke="#532A8C"/> <!-- Spore testing log book -->
+                            </g>
+
+                            <!-- INTERACTIVE PINS -->
+
+                            <!-- Receptionist Pin -->
+                            <g class="svg-zone" onclick="showRole('receptionist')" style="transform-origin: 180px 330px;">
+                                <g transform="translate(180, 330)">
+                                    <path d="M0 0 C -15 -20 -20 -30 -20 -40 A 20 20 0 1 1 20 -40 C 20 -30 15 -20 0 0 Z" fill="#532A8C" stroke="#fff" stroke-width="2"/>
+                                    <circle cx="0" cy="-40" r="8" fill="#fff" />
+                                    <rect x="-45" y="-85" width="90" height="24" rx="12" fill="#532A8C" />
+                                    <text x="0" y="-68" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Receptionist</text>
+                                    <circle cx="0" cy="-30" r="45" fill="transparent"/>
+                                </g>
+                            </g>
+
+                            <!-- Treatment Coordinator Pin -->
+                            <g class="svg-zone" onclick="showRole('coordinator')" style="transform-origin: 70px 430px;">
+                                <g transform="translate(70, 430)">
+                                    <path d="M0 0 C -15 -20 -20 -30 -20 -40 A 20 20 0 1 1 20 -40 C 20 -30 15 -20 0 0 Z" fill="#532A8C" stroke="#fff" stroke-width="2"/>
+                                    <circle cx="0" cy="-40" r="8" fill="#fff" />
+                                    <rect x="-70" y="-85" width="140" height="24" rx="12" fill="#532A8C" />
+                                    <text x="0" y="-68" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Treatment Coordinator</text>
+                                    <circle cx="0" cy="-30" r="45" fill="transparent"/>
+                                </g>
+                            </g>
+
+                            <!-- Compliance Manager Pin (Records) -->
+                            <g class="svg-zone" onclick="showRole('compliance')" style="transform-origin: 50px 80px;">
+                                <g transform="translate(50, 80)">
+                                    <path d="M0 0 C -15 -20 -20 -30 -20 -40 A 20 20 0 1 1 20 -40 C 20 -30 15 -20 0 0 Z" fill="#9D8ABB" stroke="#fff" stroke-width="2"/>
+                                    <circle cx="0" cy="-40" r="8" fill="#fff" />
+                                    <rect x="-65" y="-85" width="130" height="24" rx="12" fill="#9D8ABB" />
+                                    <text x="0" y="-68" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Compliance Audits</text>
+                                    <circle cx="0" cy="-30" r="45" fill="transparent"/>
+                                </g>
+                            </g>
+
+                            <!-- Dentist Pin (Surgery) -->
+                            <g class="svg-zone" onclick="showRole('dentist')" style="transform-origin: 630px 110px;">
+                                <g transform="translate(630, 110)">
+                                    <path d="M0 0 C -15 -20 -20 -30 -20 -40 A 20 20 0 1 1 20 -40 C 20 -30 15 -20 0 0 Z" fill="#7ABF49" stroke="#fff" stroke-width="2"/>
+                                    <circle cx="0" cy="-40" r="8" fill="#fff" />
+                                    <!-- Label moved BELOW the pin -->
+                                    <rect x="-35" y="10" width="70" height="24" rx="12" fill="#7ABF49" />
+                                    <text x="0" y="26" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Dentist</text>
+                                    <circle cx="0" cy="-30" r="45" fill="transparent"/>
+                                </g>
+                            </g>
+
+                            <!-- Dental Assistant Pin (Surgery) -->
+                            <g class="svg-zone" onclick="showRole('assistant')" style="transform-origin: 480px 180px;">
+                                <g transform="translate(480, 180)">
+                                    <path d="M0 0 C -15 -20 -20 -30 -20 -40 A 20 20 0 1 1 20 -40 C 20 -30 15 -20 0 0 Z" fill="#7ABF49" stroke="#fff" stroke-width="2"/>
+                                    <circle cx="0" cy="-40" r="8" fill="#fff" />
+                                    <rect x="-60" y="-85" width="120" height="24" rx="12" fill="#7ABF49" />
+                                    <text x="0" y="-68" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Dental Assistant</text>
+                                    <circle cx="0" cy="-30" r="45" fill="transparent"/>
+                                </g>
+                            </g>
+
+                            <!-- Autoclave / Steri Pin -->
+                            <g class="svg-zone" onclick="showRole('autoclave')" style="transform-origin: 645px 425px;">
+                                <g transform="translate(645, 425)">
+                                    <path d="M0 0 C -15 -20 -20 -30 -20 -40 A 20 20 0 1 1 20 -40 C 20 -30 15 -20 0 0 Z" fill="#9D8ABB" stroke="#fff" stroke-width="2"/>
+                                    <circle cx="0" cy="-40" r="8" fill="#fff" />
+                                    <rect x="-60" y="-85" width="120" height="24" rx="12" fill="#9D8ABB" />
+                                    <text x="0" y="-68" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Autoclave Logs</text>
+                                    <circle cx="0" cy="-30" r="45" fill="transparent"/>
+                                </g>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Right: Content Display Panel -->
+                <div class="md:col-span-2 bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden flex flex-col h-full min-h-[500px]">
+                    
+                    <!-- Default State -->
+                    <div id="default-state" class="flex-1 flex flex-col items-center justify-center p-10 text-center h-full">
+                        <div class="w-20 h-20 bg-brand-bg rounded-full flex items-center justify-center mb-6 border-4 border-brand-purple/10">
+                            <i class="fa-solid fa-network-wired text-3xl text-brand-purple"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-purple mb-3">Explore Roles</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed mb-4">A clinic relies on multiple cohesive teams. Click a pulsing map pin to inspect:</p>
+                        <ul class="text-sm text-left space-y-2 text-gray-600 w-full bg-gray-50 p-4 rounded-lg">
+                            <li><i class="fa-solid fa-circle text-brand-green text-[8px] mr-2 relative -top-[2px]"></i> <strong>Clinical</strong>: Patient care & safety</li>
+                            <li><i class="fa-solid fa-circle text-brand-purple text-[8px] mr-2 relative -top-[2px]"></i> <strong>Administrative</strong>: Impressions & bookings</li>
+                            <li><i class="fa-solid fa-circle text-brand-purple_mute text-[8px] mr-2 relative -top-[2px]"></i> <strong>Cross-Functional</strong>: Accreditation & projects</li>
+                        </ul>
+                    </div>
+
+                    <!-- Active State -->
+                    <div id="active-state" class="hidden flex-col h-full fade-in">
+                        <div id="panel-header" class="p-6 text-white transition-colors duration-300 relative overflow-hidden">
+                            <div class="absolute right-[-20px] top-[-20px] opacity-20 text-7xl"><i id="header-bg-icon" class="fa-solid fa-users"></i></div>
+                            <span class="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-bold uppercase tracking-wide mb-2" id="team-badge">Badge</span>
+                            <h2 id="team-title" class="text-2xl font-bold mb-1 relative z-10">Team Title</h2>
+                        </div>
+                        
+                        <div class="p-6 flex-1 overflow-y-auto custom-scrollbar flex flex-col">
+                            <p id="team-intro" class="text-sm text-gray-700 mb-4 italic border-l-4 border-brand-purple pl-4"></p>
+                            <p id="team-members" class="text-sm font-medium text-gray-700 mb-6 bg-gray-50 p-3 rounded-lg border border-gray-100"></p>
+
+                            <div class="mb-6">
+                                <h4 class="text-sm font-bold text-brand-purple uppercase tracking-wider mb-3 flex items-center">
+                                    <i class="fa-solid fa-list-check mr-2 text-brand-green"></i> Individual Responsibilities
+                                </h4>
+                                <div id="team-responsibilities" class="space-y-3 text-sm text-gray-600 bg-brand-bg/50 p-4 rounded-xl">
+                                    <!-- Injected via JS -->
+                                </div>
+                            </div>
+
+                            <div class="mt-auto bg-brand-purple/5 p-4 rounded-xl border border-brand-purple/10">
+                                <h4 class="text-sm font-bold text-brand-purple uppercase tracking-wider mb-2 flex items-center">
+                                    <i class="fa-solid fa-handshake-angle mr-2 text-brand-purple_mute"></i> Group Coordination
+                                </h4>
+                                <p id="team-clarifying" class="text-gray-700 text-sm leading-relaxed"></p>
+                            </div>
+                            
+                            <button onclick="resetExplorePanel()" class="mt-4 w-full py-2 text-sm text-gray-500 hover:text-brand-purple transition-colors flex justify-center items-center">
+                                <i class="fa-solid fa-rotate-left mr-2"></i> Close Panel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: SCENARIO CHALLENGE GAME -->
+        <section id="scenarios-tab" class="tab-panel">
+            <div class="max-w-3xl mx-auto">
+                <div class="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
+                    
+                    <!-- Game Header -->
+                    <div class="bg-brand-purple text-white p-6 flex justify-between items-center">
+                        <div>
+                            <h2 class="text-2xl font-bold"><i class="fa-solid fa-gamepad mr-2 text-brand-purple_light"></i> Role Clarity Challenge</h2>
+                            <p class="text-brand-purple_light text-sm mt-1">Test your teamwork knowledge.</p>
+                        </div>
+                        <div class="bg-black/20 px-4 py-2 rounded-lg text-center">
+                            <div class="text-xs text-brand-purple_light uppercase font-bold tracking-wide">Score</div>
+                            <div class="text-2xl font-bold" id="game-score">0</div>
+                        </div>
+                    </div>
+
+                    <!-- Game Area -->
+                    <div id="game-container" class="p-8">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3 py-1 bg-brand-green/20 text-brand-purple font-bold rounded-full text-xs" id="scenario-counter">Scenario 1 of 3</span>
+                        </div>
+                        
+                        <h3 class="text-xl font-bold text-gray-800 mb-4" id="scenario-title">Loading...</h3>
+                        <p class="text-gray-600 mb-8" id="scenario-desc"></p>
+
+                        <div class="space-y-3" id="options-container">
+                            <!-- Options injected here -->
+                        </div>
+                    </div>
+
+                    <!-- Feedback Area (Hidden) -->
+                    <div id="feedback-container" class="hidden p-8 text-center bg-gray-50 border-t border-gray-100 fade-in">
+                        <div id="feedback-icon" class="text-5xl mb-4"></div>
+                        <h3 id="feedback-title" class="text-2xl font-bold mb-2"></h3>
+                        <p id="feedback-desc" class="text-gray-600 mb-6"></p>
+                        <button onclick="nextScenario()" class="bg-brand-purple hover:bg-brand-purple/90 text-white font-bold py-3 px-8 rounded-xl transition-all shadow-md">
+                            Continue <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+
+                    <!-- Summary Area (Hidden) -->
+                    <div id="summary-container" class="hidden p-12 text-center fade-in">
+                        <i class="fa-solid fa-trophy text-6xl text-[#f1c40f] mb-6 drop-shadow-md"></i>
+                        <h3 class="text-3xl font-bold text-brand-purple mb-2">Challenge Complete!</h3>
+                        <p class="text-gray-600 mb-8">You successfully navigated the daily operations of the dental practice.</p>
+                        <button onclick="initGame()" class="bg-brand-green hover:bg-brand-green_light text-white font-bold py-3 px-8 rounded-xl transition-all shadow-md">
+                            <i class="fa-solid fa-rotate-left mr-2"></i> Play Again
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: ALIGNMENT STRATEGIES -->
+        <section id="strategies-tab" class="tab-panel">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <h2 class="text-3xl font-bold text-brand-purple mb-4"><i class="fa-solid fa-toolbox mr-2"></i> Simple Strategies for Clarifying Responsibilities</h2>
+                <p class="text-gray-600 mb-4">Role confusion in a dental clinic can easily lead to workplace misunderstandings and put patient safety at risk. To develop effective teams, you need to build good working relationships with your workmates.</p>
+                <p class="text-gray-600">Communication and information exchange are key cornerstones of good teamwork. Dental team members should use these practical tools to clarify expectations:</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Strategy 1 -->
+                <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden flex flex-col">
+                    <div class="h-2 bg-brand-purple"></div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="w-12 h-12 bg-brand-purple/10 text-brand-purple rounded-xl flex items-center justify-center text-2xl mb-4">
+                            <i class="fa-solid fa-file-signature"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">1. Check Job Description</h3>
+                        <p class="text-gray-600 text-sm mb-4">Understand your explicit legal and contractual scope of work as defined by your workplace agreement and national standards.</p>
+                        
+                        <div class="mt-auto pt-4 border-t border-gray-100">
+                            <button class="flex justify-between items-center w-full text-sm font-bold text-brand-purple hover:text-brand-purple_mute transition-colors" onclick="toggleAccordion('acc-1', this)">
+                                Why this matters <i class="fa-solid fa-chevron-down transition-transform"></i>
+                            </button>
+                            <div id="acc-1" class="expand-content mt-3 text-sm text-gray-600">
+                                Staying within your scope of practice is a legal requirement (such as the Dental Board of Australia guidelines) and a safety barrier. It prevents clinical staff from performing administrative actions without clearance, and admin staff from advising on medical questions.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strategy 2 -->
+                <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden flex flex-col">
+                    <div class="h-2 bg-brand-green"></div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="w-12 h-12 bg-brand-green/10 text-brand-green rounded-xl flex items-center justify-center text-2xl mb-4">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">2. Use Roster Task Lists</h3>
+                        <p class="text-gray-600 text-sm mb-4">Check daily or weekly duty sheets that assign specific extra tasks to prevent things from falling through the cracks.</p>
+                        
+                        <div class="mt-auto pt-4 border-t border-gray-100">
+                            <button class="flex justify-between items-center w-full text-sm font-bold text-brand-green hover:text-brand-green_light transition-colors" onclick="toggleAccordion('acc-2', this)">
+                                Why this matters <i class="fa-solid fa-chevron-down transition-transform"></i>
+                            </button>
+                            <div id="acc-2" class="expand-content mt-3 text-sm text-gray-600">
+                                Explicitly assigning tasks ensures there is no guessing who is responsible. <strong>Examples include:</strong> "Surgery 1 breakdown," "Stock ordering/inventory lead," or "Sterilisation room duty".
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strategy 3 -->
+                <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden flex flex-col">
+                    <div class="h-2 bg-brand-purple_mute"></div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="w-12 h-12 bg-brand-purple_mute/10 text-brand-purple_mute rounded-xl flex items-center justify-center text-2xl mb-4">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">3. Speak Up and Ask</h3>
+                        <p class="text-gray-600 text-sm mb-4">If you are ever unsure about who is doing what, ask directly during the morning huddle.</p>
+                        
+                        <div class="mt-auto pt-4 border-t border-gray-100">
+                            <button class="flex justify-between items-center w-full text-sm font-bold text-brand-purple_mute hover:text-brand-purple_light transition-colors" onclick="toggleAccordion('acc-3', this)">
+                                Why this matters <i class="fa-solid fa-chevron-down transition-transform"></i>
+                            </button>
+                            <div id="acc-3" class="expand-content mt-3 text-sm text-gray-600">
+                                Communication is the cornerstone of teamwork. Morning huddles are perfect to ask: <em>"Just to clarify, am I tracking the dental lab cases today, or is the front desk?"</em>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // --- TAB LOGIC ---
+        const tabBtns = document.querySelectorAll('.nav-btn');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update buttons
+                tabBtns.forEach(b => {
+                    b.classList.remove('bg-white', 'text-brand-purple', 'active');
+                    b.classList.add('text-white/80');
+                });
+                btn.classList.add('bg-white', 'text-brand-purple', 'active');
+                btn.classList.remove('text-white/80');
+
+                // Update panels
+                const target = btn.getAttribute('data-target');
+                tabPanels.forEach(p => p.classList.remove('active'));
+                document.getElementById(target).classList.add('active');
+            });
+        });
+
+        // --- EXPLORE PANEL LOGIC ---
+        const roleData = {
+            receptionist: {
+                badge: "Front of House",
+                title: "Dental Receptionist",
+                bgColor: "bg-brand-purple",
+                icon: "fa-calendar-check",
+                intro: "The Dental Administrative Team handles the business side of things, manages patient bookings, and creates the vital first impression of the practice.",
+                members: "<strong>Team Members:</strong> Practice Managers, Dental Receptionists, and Treatment Coordinators.",
+                responsibilities: `
+                    <div class="flex items-start gap-2">
+                        <i class="fa-solid fa-check text-brand-green mt-1"></i>
+                        <span>Manages the appointment book, checks patients in, and processes health fund claims through HICAPS.</span>
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <i class="fa-solid fa-check text-brand-green mt-1"></i>
+                        <span>Handles phone calls about dental emergencies (like severe toothaches).</span>
+                    </div>
+                `,
+                clarifying: "The front desk team must work closely with the clinical team to clarify daily scheduling limits. This includes chatting about clinical changeover times and making sure emergency slots are kept free for walk-ins."
+            },
+            coordinator: {
+                badge: "Front of House",
+                title: "Treatment Coordinator",
+                bgColor: "bg-brand-purple",
+                icon: "fa-comments-dollar",
+                intro: "The Dental Administrative Team handles the business side of things, manages patient bookings, and creates the vital first impression of the practice.",
+                members: "<strong>Team Members:</strong> Practice Managers, Dental Receptionists, and Treatment Coordinators.",
+                responsibilities: `
+                    <div class="flex items-start gap-2">
+                        <i class="fa-solid fa-check text-brand-green mt-1"></i>
+                        <span>Acts as a bridge between the clinician and the patient.</span>
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <i class="fa-solid fa-check text-brand-green mt-1"></i>
+                        <span>Explains dental fees, goes through payment plans, and books in complex, multi-appointment treatments (like full-mouth rehabilitations).</span>
+                    </div>
+                `,
+                clarifying: "Must confirm that dental laboratory cases (such as crowns, bridges, or dentures) have actually arrived from the external dental technician before the patient is called through to the chair."
+            },
+            dentist: {
+                badge: "Direct Patient Care",
+                title: "Dentist / Specialist",
+                bgColor: "bg-brand-green",
+                icon: "fa-tooth",
+                intro: "The Clinical Dental Team is responsible for hands-on clinical treatment, patient safety, infection control, and oral healthcare.",
+                members: "<strong>Team Members:</strong> Dentists, Dental Specialists (like Orthodontists or Periodontists), Oral Health Therapists (OHTs), Dental Hygienists, and Dental Assistants.",
+                responsibilities: `
+                    <div class="flex items-start gap-2">
+                        <i class="fa-solid fa-check text-brand-purple mt-1"></i>
+                        <span>Diagnoses oral health issues and designs treatment plans.</span>
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <i class="fa-solid fa-check text-brand-purple mt-1"></i>
+                        <span>Gives local anaesthetic, does fillings, and performs oral surgery.</span>
+                    </div>
+                `,
+                clarifying: "Before a complex procedure—such as an implant placement or a crown preparation—the dentist and dental assistant must clarify specific roles, such as who is going to talk the patient through their post-op care instructions."
+            },
+            assistant: {
+                badge: "Direct Patient Care",
+                title: "Dental Assistant (DA)",
+                bgColor: "bg-brand-green",
+                icon: "fa-hand-holding-medical",
+                intro: "The Clinical Dental Team is responsible for hands-on clinical treatment, patient safety, infection control, and oral healthcare.",
+                members: "<strong>Team Members:</strong> Dentists, Dental Specialists (like Orthodontists or Periodontists), Oral Health Therapists (OHTs), Dental Hygienists, and Dental Assistants.",
+                responsibilities: `
+                    <div class="flex items-start gap-2">
+                        <i class="fa-solid fa-check text-brand-purple mt-1"></i>
+                        <span>Sets up the surgery and hands instruments safely to the clinician (four-handed dentistry).</span>
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <i class="fa-solid fa-check text-brand-purple mt-1"></i>
+                        <span>Manages moisture control (suction) and looks after patient comfort.</span>
+                    </div>
+                `,
+                clarifying: "Before an implant or crown prep, you need to confirm who is tracking the setting times of dental materials, and verify that all specialised instruments are sterilised and ready to go."
+            },
+            autoclave: {
+                badge: "Project Specific",
+                title: "Sterilisation Duty",
+                bgColor: "bg-brand-purple_mute",
+                icon: "fa-shield-virus",
+                intro: "Sometimes, a temporary cross-functional team is put together using staff from both clinical and reception areas to achieve a specific goal in the practice.",
+                members: "<strong>Team Members:</strong> A senior dental assistant (Clinical) alongside administrative staff.",
+                responsibilities: `
+                    <div class="flex items-start gap-2">
+                        <i class="fa-solid fa-check text-white mt-1 bg-brand-purple_mute rounded-full p-[2px] text-[8px]"></i>
+                        <span>Reprocesses and sterilises dental instruments.</span>
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <i class="fa-solid fa-check text-white mt-1 bg-brand-purple_mute rounded-full p-[2px] text-[8px]"></i>
+                        <span>Tasked with checking the autoclave sterilisation logs and tracking biological spore testing records.</span>
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <i class="fa-solid fa-check text-white mt-1 bg-brand-purple_mute rounded-full p-[2px] text-[8px]"></i>
+                        <span>Updates the chemical Safety Data Sheets (SDS) in the clinical area.</span>
+                    </div>
+                `,
+                clarifying: "During staff meetings, these team members give quick progress updates to make sure everyone's individual tasks are on track to meet the practice's ultimate deadline for successful clinical accreditation."
+            },
+            compliance: {
+                badge: "Project Specific",
+                title: "Accreditation & Compliance",
+                bgColor: "bg-brand-purple_mute",
+                icon: "fa-clipboard-check",
+                intro: "<strong>Example Scenario:</strong> A practice forms a temporary \"Dental Practice Accreditation and Compliance Team\" to get the clinic ready for an upcoming National Safety and Quality Health Service (NSQHS) standards audit.",
+                members: "<strong>Team Members:</strong> The practice manager (Admin) alongside clinical staff.",
+                responsibilities: `
+                    <div class="flex items-start gap-2">
+                        <i class="fa-solid fa-check text-white mt-1 bg-brand-purple_mute rounded-full p-[2px] text-[8px]"></i>
+                        <span>The practice manager might take on updating written administrative policies and patient privacy rules.</span>
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <i class="fa-solid fa-check text-white mt-1 bg-brand-purple_mute rounded-full p-[2px] text-[8px]"></i>
+                        <span>Coordinates with senior clinical staff to ensure clinical records meet NSQHS standards.</span>
+                    </div>
+                `,
+                clarifying: "During staff meetings, these team members give quick progress updates to make sure everyone's individual tasks are on track to meet the practice's ultimate deadline for successful clinical accreditation."
+            }
+        };
+
+        function showRole(roleId) {
+            // SVG active states
+            document.querySelectorAll('.svg-zone').forEach(el => el.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            // UI switching
+            document.getElementById('default-state').classList.add('hidden');
+            const activeState = document.getElementById('active-state');
+            activeState.classList.remove('hidden');
+            
+            // Re-trigger animation
+            activeState.classList.remove('fade-in');
+            void activeState.offsetWidth;
+            activeState.classList.add('fade-in');
+
+            // Populate data
+            const data = roleData[roleId];
+            document.getElementById('panel-header').className = `p-6 text-white transition-colors duration-300 relative overflow-hidden ${data.bgColor}`;
+            document.getElementById('header-bg-icon').className = `fa-solid ${data.icon}`;
+            document.getElementById('team-badge').innerText = data.badge;
+            document.getElementById('team-title').innerText = data.title;
+            document.getElementById('team-intro').innerHTML = data.intro;
+            document.getElementById('team-members').innerHTML = data.members;
+            document.getElementById('team-responsibilities').innerHTML = data.responsibilities;
+            document.getElementById('team-clarifying').innerHTML = data.clarifying;
+        }
+
+        function resetExplorePanel() {
+            document.querySelectorAll('.svg-zone').forEach(el => el.classList.remove('active'));
+            document.getElementById('active-state').classList.add('hidden');
+            document.getElementById('default-state').classList.remove('hidden');
+        }
+
+        // --- SCENARIO GAME LOGIC ---
+        const scenarios = [
+            {
+                title: "The Complex Implant Prep",
+                desc: "A patient is arriving in 30 minutes for a complex implant placement. What is the most critical coordination step between the Dentist and Dental Assistant right now?",
+                options: [
+                    { text: "Assume the front desk has set up the surgical trays.", correct: false },
+                    { text: "Clarify who is preparing the implant motor and who is tracking material setting times.", correct: true },
+                    { text: "Wait until the patient is in the chair to discuss instrument needs.", correct: false }
+                ],
+                feedbackText: "Correct! Clarifying specific roles before a complex procedure ensures patient safety and smooth four-handed dentistry."
+            },
+            {
+                title: "The Emergency Walk-in",
+                desc: "A patient walks in with a severe toothache, but the appointment book is full. How should the Receptionist handle this using teamwork?",
+                options: [
+                    { text: "Consult the clinical team to see if emergency buffer slots can be utilized.", correct: true },
+                    { text: "Immediately walk into the surgery and interrupt the dentist mid-procedure.", correct: false },
+                    { text: "Turn the patient away because the daily schedule is strictly locked.", correct: false }
+                ],
+                feedbackText: "Spot on! The front desk must work closely with the clinical team to clarify daily scheduling limits and safely utilize emergency slots."
+            },
+            {
+                title: "Accreditation Audit Looms",
+                desc: "The clinic has an NSQHS audit next week. Who is responsible for ensuring the sterilisation logs (autoclave/spore tests) are up to date?",
+                options: [
+                    { text: "The Practice Manager must do all clinical and administrative checks.", correct: false },
+                    { text: "The task is left unassigned until the auditor arrives.", correct: false },
+                    { text: "A cross-functional approach: A Senior DA handles clinical logs while the Manager handles policy documents.", correct: true }
+                ],
+                feedbackText: "Perfect! Forming a temporary cross-functional team ensures specialized tasks are handled by the most qualified staff."
+            }
+        ];
+
+        let currentScenarioIndex = 0;
+        let score = 0;
+
+        function initGame() {
+            currentScenarioIndex = 0;
+            score = 0;
+            document.getElementById('game-score').innerText = score;
+            document.getElementById('summary-container').classList.add('hidden');
+            document.getElementById('game-container').classList.remove('hidden');
+            renderScenario();
+        }
+
+        function renderScenario() {
+            const data = scenarios[currentScenarioIndex];
+            document.getElementById('scenario-counter').innerText = `Scenario ${currentScenarioIndex + 1} of ${scenarios.length}`;
+            document.getElementById('scenario-title').innerText = data.title;
+            document.getElementById('scenario-desc').innerText = data.desc;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            data.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded-xl border-2 border-gray-200 hover:border-brand-purple hover:bg-brand-purple/5 transition-colors font-medium text-gray-700";
+                btn.innerText = opt.text;
+                btn.onclick = () => handleAnswer(opt.correct, btn);
+                optionsContainer.appendChild(btn);
+            });
+            
+            document.getElementById('feedback-container').classList.add('hidden');
+        }
+
+        function handleAnswer(isCorrect, btnElement) {
+            // Disable all buttons
+            const allBtns = document.getElementById('options-container').querySelectorAll('button');
+            allBtns.forEach(b => {
+                b.disabled = true;
+                b.classList.remove('hover:border-brand-purple', 'hover:bg-brand-purple/5');
+            });
+
+            const feedbackContainer = document.getElementById('feedback-container');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackDesc = document.getElementById('feedback-desc');
+
+            feedbackContainer.classList.remove('hidden');
+
+            if (isCorrect) {
+                btnElement.classList.add('border-brand-green', 'bg-brand-green/10', 'text-brand-green');
+                score += 100;
+                document.getElementById('game-score').innerText = score;
+                feedbackIcon.innerHTML = '<i class="fa-solid fa-circle-check text-brand-green"></i>';
+                feedbackTitle.innerText = "Excellent!";
+                feedbackTitle.className = "text-2xl font-bold mb-2 text-brand-green";
+            } else {
+                btnElement.classList.add('border-red-500', 'bg-red-50', 'text-red-700');
+                // Highlight correct answer
+                const correctIndex = scenarios[currentScenarioIndex].options.findIndex(o => o.correct);
+                allBtns[correctIndex].classList.add('border-brand-green', 'bg-brand-green/10');
+                
+                feedbackIcon.innerHTML = '<i class="fa-solid fa-circle-xmark text-red-500"></i>';
+                feedbackTitle.innerText = "Not quite!";
+                feedbackTitle.className = "text-2xl font-bold mb-2 text-red-500";
+            }
+
+            feedbackDesc.innerText = scenarios[currentScenarioIndex].feedbackText;
+        }
+
+        function nextScenario() {
+            currentScenarioIndex++;
+            if (currentScenarioIndex < scenarios.length) {
+                renderScenario();
+            } else {
+                document.getElementById('game-container').classList.add('hidden');
+                document.getElementById('feedback-container').classList.add('hidden');
+                document.getElementById('summary-container').classList.remove('hidden');
+            }
+        }
+
+        // Initialize game on load
+        initGame();
+
+        // --- ACCORDION LOGIC ---
+        function toggleAccordion(id, btnElement) {
+            const content = document.getElementById(id);
+            const icon = btnElement.querySelector('i');
+            
+            if (content.classList.contains('open')) {
+                content.classList.remove('open');
+                icon.classList.remove('rotate-180');
+            } else {
+                content.classList.add('open');
+                icon.classList.add('rotate-180');
+            }
+        }
+    </script>
+</body>
+</html>
